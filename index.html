@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silebah Edu Modul Ajar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS: Desain Grafis Web App Profesional */
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --secondary: #E0E7FF;
+            --success: #10B981;
+            --danger: #EF4444;
+            --bg-body: #F3F4F6;
+            --bg-surface: #FFFFFF;
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+        }
+        body {
+            font-family: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(180deg, #F3F4F6 0%, #D2D9F9 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            position: relative;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        input, textarea, [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+        /* Container utama diset sepenuh layar */
+        .app-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 5;
+        }
+        /* Header sekarang berfungsi sebagai Top Navigation Bar */
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 5%;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 20;
+        }
+        .header h1 {
+            margin: 0 0 5px 0;
+            font-size: 1.6em;
+            letter-spacing: 0.5px;
+        }
+        .header p {
+            margin: 0;
+            font-size: 0.95em;
+            color: #C7D2FE;
+        }
+        /* Progress Tracker sebagai Sub-Nav Menu */
+        .progress-container {
+            display: flex;
+            justify-content: flex-start;
+            gap: 30px;
+            padding: 0 5%;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 15;
+        }
+        .step {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9em;
+            padding: 15px 5px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .step.active-step {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        /* Area Kerja / Konten Dokumen */
+        .main-workspace {
+            flex-grow: 1;
+            padding: 40px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .level-content {
+            background-color: var(--bg-surface);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.03);
+            padding: 40px;
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+            box-sizing: border-box;
+        }
+        .level-content.active {
+            display: block;
+        }
+        h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.5em;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        /* Desain Formulir dan Input Profesional */
+        label {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95em;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+            background-color: #F9FAFB;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        .question-block {
+            margin-bottom: 20px;
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .material-box {
+            background: #FFFFFF;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            margin-top: 20px;
+            line-height: 1.7;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+        /* Styling spesifik tabel dari AI */
+        .material-box table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .material-box th, .material-box td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        .material-box th {
+            background-color: #F3F4F6;
+            color: var(--text-main);
+        }
+        .btn-container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1.05em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(79, 70, 229, 0.3);
+        }
+        button#prev-btn {
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        button#prev-btn:hover {
+            background-color: #F3F4F6;
+            border-color: #D1D5DB;
+        }
+        .export-btn {
+            background-color: #2563EB;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+        .export-btn:hover { background-color: #1D4ED8; }
+        /* Custom Alert */
+        #custom-alert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--danger);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+            display: none;
+            z-index: 9999;
+            animation: slideDown 0.3s ease-out;
+            cursor: pointer;
+            user-select: none;
+            text-align: center;
+            max-width: 90%;
+            white-space: pre-wrap;
+        }
+        /* Modal UI Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 99999;
+            align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: white; padding: 30px; border-radius: 12px;
+            max-width: 440px; width: 90%; text-align: left;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-sizing: border-box;
+        }
+        @keyframes modalFadeIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translate(-50%, -20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        /* Loader AI */
+        .ai-loader {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .spinner {
+            border: 5px solid #F3F4F6;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Penyesuaian Responsif untuk HP */
+        @media (max-width: 768px) {
+            .header, .progress-container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .main-workspace {
+                padding: 20px;
+            }
+            .level-content {
+                padding: 25px;
+            }
+            .btn-container {
+                flex-direction: column-reverse;
+                gap: 15px;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    
+        /* Interactive Quiz Premium Styles */
+        .quiz-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: left;
+        }
+        .quiz-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        }
+        .quiz-question {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: #F9FAFB;
+            font-weight: 500;
+        }
+        .quiz-option:hover {
+            background-color: var(--secondary);
+            border-color: var(--primary);
+        }
+        .quiz-option.selected {
+            background-color: #EEF2FF;
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+        .quiz-option-radio {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: 500;
+            display: none;
+            line-height: 1.6;
+        }
+        .quiz-feedback.correct {
+            background-color: #DEF7EC;
+            color: #03543F;
+            display: block;
+            border-left: 4px solid var(--success);
+        }
+        .quiz-feedback.incorrect {
+            background-color: #FDE8E8;
+            color: #9B1C1C;
+            display: block;
+            border-left: 4px solid var(--danger);
+        }
+        .quiz-explanation {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: var(--text-muted);
+            border-top: 1px dashed rgba(0,0,0,0.1);
+            padding-top: 10px;
+        }
+        .essay-textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #F9FAFB;
+            box-sizing: border-box;
+        }
+        .essay-textarea:focus {
+            border-color: var(--primary);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        .essay-kunci-toggle {
+            margin-top: 12px;
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9em;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .essay-kunci-content {
+            display: none;
+            margin-top: 10px;
+            background-color: #F3F4F6;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--text-muted);
+            font-size: 0.95em;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        /* Background Animated Bubbles */
+        .bg-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bg-bubbles span {
+            position: absolute;
+            bottom: -150px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(79, 70, 229, 0.08);
+            border-radius: 50%;
+            animation: bubbleUp 22s infinite linear;
+        }
+        .bg-bubbles span:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; animation-duration: 14s; }
+        .bg-bubbles span:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-delay: 2s; animation-duration: 18s; }
+        .bg-bubbles span:nth-child(3) { left: 25%; width: 50px; height: 50px; animation-delay: 4s; animation-duration: 16s; }
+        .bg-bubbles span:nth-child(4) { left: 40%; width: 90px; height: 90px; animation-delay: 0s; animation-duration: 20s; }
+        .bg-bubbles span:nth-child(5) { left: 55%; width: 40px; height: 40px; animation-delay: 1s; animation-duration: 15s; }
+        .bg-bubbles span:nth-child(6) { left: 70%; width: 120px; height: 120px; animation-delay: 3s; animation-duration: 23s; }
+        .bg-bubbles span:nth-child(7) { left: 80%; width: 35px; height: 35px; animation-delay: 6s; animation-duration: 13s; }
+        .bg-bubbles span:nth-child(8) { left: 90%; width: 60px; height: 60px; animation-delay: 5s; animation-duration: 17s; }
+        .bg-bubbles span:nth-child(9) { left: 15%; width: 100px; height: 100px; animation-delay: 8s; animation-duration: 22s; }
+        .bg-bubbles span:nth-child(10) { left: 50%; width: 70px; height: 70px; animation-delay: 10s; animation-duration: 18s; }
+
+        @keyframes bubbleUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+                border-radius: 20%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- STARTUP API KEY MODAL -->
+    <div id="startup-api-key-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 440px; text-align: left; padding: 32px; border-radius: 12px; position: relative;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary), #8b5cf6); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);">
+                    <span style="font-size: 2.2em; color: white;">🔑</span>
+                </div>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.35rem; color: var(--text-main); font-weight: 700; margin-bottom: 6px;">Aktivasi Aplikasi</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.4;">Silakan masukkan kunci akses untuk menggunakan Aplikasi Bahan Ajar.</p>
+            </div>
+
+            <!-- Gemini API Key Input -->
+            <div style="margin-bottom: 16px;">
+                <label for="startup_api_key_input" style="text-transform: none; font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px; display: block; letter-spacing: normal;">
+                    Masukan Api Key Dari Admin - Gemini API Key:
+                </label>
+                <div style="position: relative; display: flex; align-items: center;">
+                    <input type="password" id="startup_api_key_input" placeholder="Masukkan API Key Gemini..." style="padding-right: 45px; font-family: monospace; font-size: 0.95rem; background-color: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; width: 100%; height: 46px; box-sizing: border-box; transition: all 0.2s; margin-top: 8px;">
+                    <span id="toggle-startup-api-key" style="position: absolute; right: 15px; top: 55%; transform: translateY(-50%); cursor: pointer; user-select: none; font-size: 1.2em; z-index: 10;">👁️</span>
+                </div>
+            </div>
+
+            <!-- Mistral API Key Input -->
+            <div style="margin-bottom: 24px;">
+                <label for="startup_mistral_api_key_input" style="text-transform: none; font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px; display: block; letter-spacing: normal;">
+                    Masukan Api Key Dari Admin - Mistral API Key:
+                </label>
+                <div style="position: relative; display: flex; align-items: center;">
+                    <input type="password" id="startup_mistral_api_key_input" placeholder="Masukkan API Key Mistral..." style="padding-right: 45px; font-family: monospace; font-size: 0.95rem; background-color: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; width: 100%; height: 46px; box-sizing: border-box; transition: all 0.2s; margin-top: 8px;">
+                    <span id="toggle-startup-mistral-api-key" style="position: absolute; right: 15px; top: 55%; transform: translateY(-50%); cursor: pointer; user-select: none; font-size: 1.2em; z-index: 10;">👁️</span>
+                </div>
+                <div id="startup_api_key_error" style="color: var(--danger); font-size: 0.8rem; margin-top: 6px; display: none; font-weight: 500;">Minimal salah satu API Key harus diisi.</div>
+            </div>
+
+            <button type="button" id="btn-save-startup" style="width: 100%; height: 46px; font-size: 1.05em; font-weight: 600; border-radius: 8px; margin: 0;" onclick="confirmSaveStartupKey()">Simpan</button>
+        </div>
+    </div>
+
+    <!-- STARTUP API KEY CONFIRMATION MODAL -->
+    <div id="confirm-save-modal" class="modal-overlay" style="display: none; z-index: 100000;">
+        <div class="modal-content" style="max-width: 380px; padding: 28px; text-align: center; border-radius: 12px;">
+            <div style="width: 52px; height: 52px; background-color: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                <span style="font-size: 1.8em;">❓</span>
+            </div>
+            <h3 style="margin-bottom: 8px; font-family: 'Outfit', sans-serif; font-size: 1.15rem; color: var(--text-main); font-weight: 700;">Konfirmasi</h3>
+            <p style="margin-bottom: 24px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; font-weight: 600;">yakin disimpan</p>
+            <div style="display: flex; gap: 12px;">
+                <button type="button" style="flex: 1; height: 42px; font-weight: 600; border-radius: 8px; margin: 0;" onclick="submitSaveStartupKey()">ya</button>
+                <button type="button" style="flex: 1; height: 42px; background-color: #f1f5f9; color: var(--text-muted); border: 1px solid var(--border-color); font-weight: 600; border-radius: 8px; box-shadow: none; margin: 0;" onclick="closeConfirmSaveModal()">tidak</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM MODAL ALERTS -->
+    <div id="custom-modal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center;">
+        <div class="modal-content" style="background: white; padding: 30px; border-radius: 12px; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+            <div style="width: 48px; height: 48px; background-color: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                <svg style="width:24px; height:24px; color: var(--primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 id="modal-title" style="margin-bottom:12px; font-family:'Outfit', sans-serif; font-size:1.15rem; color:var(--text-main); font-weight: 700;">Pesan</h3>
+            <p id="modal-message" style="margin-bottom:24px; color:var(--text-muted); font-size:0.9rem; line-height:1.5; white-space: pre-wrap; text-align: left;"></p>
+            <button style="width: 100%; margin: 0; background-color: var(--primary); color: white; border: none; font-weight: 600; border-radius: 8px; height: 42px;" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+<div class="bg-bubbles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<div class="app-container">
+    <!-- Custom Alert Message Box -->
+    <div id="custom-alert">Pesan Peringatan</div>
+    <!-- Header / Navigation -->
+    <div class="header">
+        <h1>🎓 Silebah Edu Kelengkapan Modul Ajar</h1>
+        <p>Sistem Pembuatan Bahan Ajar, LKPD, dan Evaluasi Otomatis via AI</p>
+    </div>
+    <!-- Progress Tracker Sub-nav -->
+    <div class="progress-container" id="tracker-container" style="display: none;">
+        <div class="step active-step" id="step-1">1. Bahan Ajar</div>
+        <div class="step" id="step-2">2. Media</div>
+        <div class="step" id="step-3">3. LKPD</div>
+        <div class="step" id="step-4">4. Penilaian</div>
+        <div class="step" id="step-5">5. Evaluasi</div>
+    </div>
+    <!-- Main Content Workspace -->
+    <div class="main-workspace">
+        <!-- SETUP SCREEN: FORMULIR AI -->
+        <div id="setup-screen" class="level-content active">
+            <h2>⚙️ Konfigurasi Modul Pembelajaran</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">Masukkan detail kurikulum yang ingin Anda generate. AI kami akan menyusun silabus secara lengkap untuk Anda.</p>
+            
+            <!-- PENGATURAN MODEL & TEMPLATE -->
+            <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); margin-bottom: 25px;">
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.05rem; color: var(--primary); margin-top: 0; margin-bottom: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; text-transform: none;">
+                    <span>⚙️</span> Model AI & Preset Contoh
+                </h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label for="api_model" style="font-size: 0.85rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 6px;">MODEL AI</label>
+                        <select id="api_model" style="margin-top: 0; margin-bottom: 0; height: 42px; padding: 8px 12px;">
+                            <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash (Cepat)</option>
+                            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Lebih Detail)</option>
+                            <option value="mistral-large-latest">Mistral Large (Detail & Kreatif)</option>
+                            <option value="open-mistral-nemo">Mistral NeMo (Cepat)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="preset_selector" style="font-size: 0.85rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 6px;">PILIH PRESET CONTOH</label>
+                        <select id="preset_selector" onchange="loadPreset()" style="margin-top: 0; margin-bottom: 0; height: 42px; padding: 8px 12px;">
+                            <option value="" selected>-- Pilih Preset --</option>
+                            <option value="fotosintesis">IPAS IV: Fotosintesis</option>
+                            <option value="pecahan">Matematika IV: Pecahan</option>
+                            <option value="pantun">B. Indonesia V: Pantun Rakyat</option>
+                            <option value="pancasila">Pancasila II: Simbol Pancasila</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <label for="input-kelas">Kelas:</label>
+                    <input type="text" id="input-kelas" placeholder="Contoh: 4 SD" required>
+                </div>
+                <div>
+                    <label for="input-semester">Semester:</label>
+                    <input type="text" id="input-semester" placeholder="Contoh: 1 / Ganjil" required>
+                </div>
+            </div>
+            <label for="input-mapel">Mata Pelajaran:</label>
+            <input type="text" id="input-mapel" placeholder="Contoh: Ilmu Pengetahuan Alam dan Sosial (IPAS)" required>
+            <label for="input-bab">Bab / Tema Utama:</label>
+            <input type="text" id="input-bab" placeholder="Contoh: Bagian Tubuh Tumbuhan dan Fungsinya" required>
+            <label for="input-subbab">Sub Bab Pembahasan (Pisahkan dengan koma):</label>
+            <input type="text" id="input-subbab" placeholder="Contoh: Akar, Batang, Daun, Bunga" required style="margin-bottom: 20px;">
+
+            <!-- Gemini API Key Input -->
+            <label for="input-api-key">Gemini API Key (Opsional - disimpan secara lokal): <span id="api_key_timer" style="font-weight: 700; color: var(--primary); font-family: monospace; display: none; margin-left: 4px;"></span></label>
+            <div style="position: relative; margin-bottom: 20px;">
+                <input type="password" id="input-api-key" placeholder="Masukkan Gemini API Key Anda (AIzaSy...)" style="margin-bottom: 0; padding-right: 70px;">
+                <div style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; align-items: center; z-index: 10;">
+                    <span id="toggle-api-key" style="cursor: pointer; user-select: none; font-size: 1.2em;">👁️</span>
+                    <span id="clear-api-key" style="cursor: pointer; user-select: none; font-size: 1.1em; color: #ef4444;" title="Hapus/Reset API Key">❌</span>
+                </div>
+            </div>
+
+            <!-- Mistral API Key Input -->
+            <label for="input-mistral-api-key">Mistral API Key (Opsional - disimpan secara lokal): <span id="mistral_api_key_timer" style="font-weight: 700; color: var(--primary); font-family: monospace; display: none; margin-left: 4px;"></span></label>
+            <div style="position: relative; margin-bottom: 30px;">
+                <input type="password" id="input-mistral-api-key" placeholder="Masukkan Mistral API Key Anda..." style="margin-bottom: 0; padding-right: 70px;">
+                <div style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; align-items: center; z-index: 10;">
+                    <span id="toggle-mistral-api-key" style="cursor: pointer; user-select: none; font-size: 1.2em;">👁️</span>
+                    <span id="clear-mistral-api-key" style="cursor: pointer; user-select: none; font-size: 1.1em; color: #ef4444;" title="Hapus/Reset API Key">❌</span>
+                </div>
+            </div>
+            <div style="text-align: right; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                <button onclick="startAIGeneration()">Generate Dokumen via AI 🚀</button>
+            </div>
+        </div>
+        <!-- LAYAR LOADING GLOBAL -->
+        <div id="global-loading" class="level-content" style="text-align: center;">
+            <div class="ai-loader" style="display: block; max-width: 400px; margin: 50px auto;">
+                <div class="spinner" style="margin: 0 auto 20px;"></div>
+                <h3 id="loader-title" style="color: var(--primary); font-size: 1.35rem; margin-bottom: 10px;">Bapak Fudak Sedang Berfikir...</h3>
+                <p id="loader-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Menganalisis kompetensi dan merakit modul bahan ajar secara otomatis.</p>
+                <div style="width: 100%; background-color: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 15px;">
+                    <div id="progress-bar-fill" style="height: 100%; background-color: var(--primary); width: 0%; transition: width 0.3s ease;"></div>
+                </div>
+                <p id="progress-text-percent" style="margin-top: 10px; font-weight: 800; font-size: 1.2rem; color: var(--text-main);">0%</p>
+            </div>
+        </div>
+        <!-- LEVEL 1: BAHAN AJAR (HASIL AI) -->
+        <div id="level-1" class="level-content">
+            <h2>📚 Dokumen 1: Modul Bahan Ajar</h2>
+            <div class="material-box">
+                <h3 id="materi-title" style="margin-top: 0; color: var(--text-main);"></h3>
+                <p style="margin: 5px 0; color: var(--text-muted); border-bottom: 1px dashed var(--border-color); padding-bottom: 10px;">
+                    <strong>Kelas:</strong> <span id="info-kelas"></span> | <strong>Mapel:</strong> <span id="info-mapel"></span>
+                </p>
+                <div id="materi-content" style="margin-top: 15px; text-align: justify;"></div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="export-btn" onclick="downloadWord('materi')">📄 Ekspor Bahan Ajar (MS Word)</button>
+            </div>
+        </div>
+        <!-- LEVEL 2: MEDIA PEMBELAJARAN -->
+        <div id="level-2" class="level-content">
+            <h2>🖥️ Dokumen 2: Media Pembelajaran</h2>
+            <p>Rekomendasi implementasi media ajar yang dirumuskan oleh AI:</p>
+            <div class="material-box" style="border-left-color: var(--success);">
+                <div id="media-content" style="text-align: justify;"></div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="export-btn" style="background-color: var(--success);" onclick="downloadWord('media')">📄 Ekspor Media (MS Word)</button>
+            </div>
+            <div class="question-block" style="margin-top: 30px;">
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check-media" style="width: 20px; height: 20px; margin:0;"> 
+                    Saya telah meninjau lampiran media pembelajaran.
+                </label>
+            </div>
+        </div>
+        <!-- LEVEL 3: LKPD / ASESMEN DIAGNOSTIK -->
+        <div id="level-3" class="level-content">
+            <h2>📝 Dokumen 3: Lembar Kerja & Diagnostik</h2>
+            <p>Instrumen LKPD dan Asesmen Diagnostik hasil generasi AI:</p>
+            <div class="material-box" style="border-left-color: #F59E0B;">
+                <div id="lkpd-content"></div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="export-btn" style="background-color: #F59E0B;" onclick="downloadWord('lkpd')">📄 Ekspor LKPD (MS Word)</button>
+            </div>
+            <div class="question-block" style="margin-top: 30px;">
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check-lkpd" style="width: 20px; height: 20px; margin:0;"> 
+                    Instrumen LKPD telah diperiksa dan diunduh.
+                </label>
+            </div>
+        </div>
+        <!-- LEVEL 4: INSTRUMEN PENILAIAN -->
+        <div id="level-4" class="level-content">
+            <h2>⚖️ Dokumen 4: Rubrik Penilaian</h2>
+            <p>Panduan asesmen kognitif, afektif, dan psikomotorik:</p>
+            <div class="material-box" style="border-left-color: #8B5CF6;">
+                <div id="penilaian-content"></div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="export-btn" style="background-color: #8B5CF6;" onclick="downloadWord('penilaian')">📄 Ekspor Rubrik (MS Word)</button>
+            </div>
+            <div class="question-block" style="margin-top: 30px;">
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check-penilaian" style="width: 20px; height: 20px; margin:0;"> 
+                    Standar penilaian telah dipahami.
+                </label>
+            </div>
+        </div>
+        <!-- LEVEL 5: SOAL EVALUASI -->
+        <div id="level-5" class="level-content">
+            <h2>⚔️ Dokumen 5: Lembar Ujian & Evaluasi</h2>
+            <div style="background-color: #FFFBEB; padding: 25px; border-radius: 10px; margin-bottom: 30px; text-align: center; border: 1px solid #FCD34D;">
+                <h3 style="margin-top: 0; color: #B45309;">Unduh Lembar Evaluasi Lengkap</h3>
+                <p style="margin-bottom: 20px; color: #92400E;">Dokumen berisi 10 soal Pilihan Ganda (opsi a-d ke bawah), 5 soal Essay, dan Kunci Jawaban di halaman terakhir.</p>
+                <button class="export-btn" style="background-color: #D97706; margin:0; padding: 12px 30px;" onclick="downloadWord('evaluasi')">📄 Unduh Soal Siap Cetak (Word)</button>
+            </div>
+            <h3 style="color: var(--primary); border-top: 1px solid var(--border-color); padding-top: 20px;">Pratinjau Kuis Interaktif</h3>
+            <p style="margin-bottom: 25px; color: var(--text-muted);">Selesaikan preview kuis Pilihan Ganda & Essay di bawah untuk menutup sesi sistem.</p>
+            <div id="quiz-container">
+                <!-- Soal Interaktif di-generate oleh AI -->
+            </div>
+        </div>
+        <!-- HASIL AKHIR -->
+        <div id="level-6" class="level-content" style="text-align: center;">
+            <h2>🏆 Generasi Administrasi Selesai!</h2>
+            <p style="color: var(--text-muted); font-size: 1.1em;">Skor Akurasi Pilihan Ganda Anda:</p>
+            <h1 style="font-size: 5em; color: var(--success); margin: 15px 0;" id="final-score">0</h1>
+            <p id="score-message" style="font-size: 1.1em; line-height: 1.6; margin-bottom: 30px; padding: 0 20px;">Luar biasa! Seluruh komponen administrasi (Bahan Ajar, Media, LKPD, Penilaian, dan Evaluasi) berhasil disusun dan siap digunakan untuk mengajar.</p>
+            <div style="margin-bottom: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <button onclick="downloadAllWord()" style="padding: 15px 40px; font-size: 1.1em; background-color: #2563EB; box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);">📥 Unduh Semua Dokumen (MS Word)</button>
+                <button onclick="goToEvaluasi()" style="padding: 15px 40px; font-size: 1.1em; background-color: #6B7280; box-shadow: 0 4px 6px rgba(107, 114, 128, 0.2);">⬅️ Kembali</button>
+                <button onclick="location.reload()" style="padding: 15px 40px; font-size: 1.1em; background-color: var(--primary); box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);">➕ Buat Modul Baru</button>
+            </div>
+        </div>
+        <!-- Navigasi Utama Dokumen -->
+        <div class="btn-container" id="nav-container" style="display: none;">
+            <button id="prev-btn" onclick="prevLevel()">⬅️ Kembali</button>
+            <button id="next-btn" onclick="nextLevel()">Lanjut ke Tahap Berikutnya ➔</button>
+        </div>
+    </div>
+</div>
+<script>
+    // Cegah klik kanan (Context Menu) pada seluruh aplikasi (termasuk isian/input)
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        if (typeof showMessage === 'function') {
+            showMessage("Klik kanan dinonaktifkan untuk melindungi konten bahan ajar.");
+        }
+    });
+
+    document.addEventListener('copy', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) {
+            return;
+        }
+        e.preventDefault();
+        if (typeof showMessage === 'function') {
+            showMessage("Menyalin (copy) konten dinonaktifkan untuk melindungi bahan ajar.");
+        }
+    });
+
+    document.addEventListener('cut', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) {
+            return;
+        }
+        e.preventDefault();
+    });
+
+    document.addEventListener('dragstart', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+            return;
+        }
+        e.preventDefault();
+    });
+
+    // Cegah shortcut keyboard seperti Ctrl+U (View Source), F12, Ctrl+Shift+I (DevTools)
+    document.addEventListener('keydown', function(e) {
+        // Blokir Ctrl+U (View Source)
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) {
+            e.preventDefault();
+            if (typeof showMessage === 'function') {
+                showMessage("Melihat source code dinonaktifkan untuk melindungi bahan ajar.");
+            }
+            return false;
+        }
+        
+        // Blokir F12
+        if (e.key === 'F12' || e.keyCode === 123) {
+            e.preventDefault();
+            if (typeof showMessage === 'function') {
+                showMessage("Developer tools dinonaktifkan.");
+            }
+            return false;
+        }
+        
+        // Blokir Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C (DevTools/Console)
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && 
+            (e.key === 'i' || e.key === 'I' || e.key === 'j' || e.key === 'J' || e.key === 'c' || e.key === 'C' || 
+             e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+            e.preventDefault();
+            if (typeof showMessage === 'function') {
+                showMessage("Developer tools dinonaktifkan.");
+            }
+            return false;
+        }
+        
+        // Blokir Ctrl+S (Save Page)
+        if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) {
+            e.preventDefault();
+            if (typeof showMessage === 'function') {
+                showMessage("Menyimpan halaman dinonaktifkan.");
+            }
+            return false;
+        }
+    });
+
+    // Global State Variabel
+    let currentLevel = 1;
+    let alertTimeout;
+    let formData = {};
+    let subBabArray = [];
+    
+    // Penyimpanan HTML untuk Word Export
+    let wordDocuments = {
+        materi: "",
+        media: "",
+        lkpd: "",
+        penilaian: "",
+        evaluasi: ""
+    };
+    
+    let generatedSoalPG = [];
+    let generatedSoalEssay = [];
+    let selectedAnswers = {}; // Menyimpan jawaban terpilih user { qIdx: optLetter }
+
+        // Preset data untuk pengisian cepat
+        const PRESETS = {
+            fotosintesis: {
+                kelas: "4 SD",
+                semester: "1 (Ganjil)",
+                mapel: "Ilmu Pengetahuan Alam dan Sosial (IPAS)",
+                bab: "Bagian Tubuh Tumbuhan dan Fungsinya",
+                subbab: "Akar, Batang, Daun, Fotosintesis"
+            },
+            pecahan: {
+                kelas: "4 SD",
+                semester: "1 (Ganjil)",
+                mapel: "Matematika",
+                bab: "Pecahan Senilai",
+                subbab: "Pengertian Pecahan, Pecahan Senilai, Menyederhanakan Pecahan"
+            },
+            pantun: {
+                kelas: "5 SD",
+                semester: "1 (Ganjil)",
+                mapel: "Bahasa Indonesia",
+                bab: "Pantun dan Syair Rakyat",
+                subbab: "Ciri-ciri Pantun, Jenis Pantun, Menulis Pantun Nasihat"
+            },
+            pancasila: {
+                kelas: "2 SD",
+                semester: "1 (Ganjil)",
+                mapel: "Pancasila",
+                bab: "Simbol dan Sila Pancasila",
+                subbab: "Simbol-simbol Pancasila, Penerapan Pancasila dalam Keluarga"
+            }
+        };
+
+        function loadPreset() {
+            const selector = document.getElementById('preset_selector');
+            if (!selector) return;
+            const key = selector.value;
+            if (key && PRESETS[key]) {
+                const data = PRESETS[key];
+                document.getElementById('input-kelas').value = data.kelas;
+                document.getElementById('input-semester').value = data.semester;
+                document.getElementById('input-mapel').value = data.mapel;
+                document.getElementById('input-bab').value = data.bab;
+                document.getElementById('input-subbab').value = data.subbab;
+            }
+        }
+
+        // Startup API Key modal actions
+        function confirmSaveStartupKey() {
+            const geminiVal = document.getElementById('startup_api_key_input').value.trim();
+            const mistralVal = document.getElementById('startup_mistral_api_key_input').value.trim();
+            if (!geminiVal && !mistralVal) {
+                document.getElementById('startup_api_key_error').style.display = 'block';
+                return;
+            }
+            document.getElementById('startup_api_key_error').style.display = 'none';
+            document.getElementById('confirm-save-modal').style.display = 'flex';
+        }
+
+        function closeConfirmSaveModal() {
+            document.getElementById('confirm-save-modal').style.display = 'none';
+        }
+
+        function submitSaveStartupKey() {
+            const geminiVal = document.getElementById('startup_api_key_input').value.trim();
+            const mistralVal = document.getElementById('startup_mistral_api_key_input').value.trim();
+            
+            if (geminiVal) {
+                localStorage.setItem('gemini_api_key', geminiVal);
+                localStorage.setItem('gemini_api_key_timestamp', Date.now().toString());
+                const keyInput = document.getElementById('input-api-key');
+                if (keyInput) {
+                    keyInput.value = geminiVal;
+                }
+            }
+            
+            if (mistralVal) {
+                localStorage.setItem('mistral_api_key', mistralVal);
+                localStorage.setItem('mistral_api_key_timestamp', Date.now().toString());
+                const mistralKeyInput = document.getElementById('input-mistral-api-key');
+                if (mistralKeyInput) {
+                    mistralKeyInput.value = mistralVal;
+                }
+            }
+            
+            // Hide both modals
+            document.getElementById('confirm-save-modal').style.display = 'none';
+            document.getElementById('startup-api-key-modal').style.display = 'none';
+            
+            // Update timers immediately
+            updateApiKeyTimer();
+            updateMistralApiKeyTimer();
+        }
+
+        // Fungsi cek kadaluarsa API Key Gemini (1 jam)
+        function checkApiKeyExpiration() {
+            const savedApiKey = localStorage.getItem('gemini_api_key');
+            const savedTimestamp = localStorage.getItem('gemini_api_key_timestamp');
+            
+            if (savedApiKey && savedTimestamp) {
+                const elapsed = Date.now() - parseInt(savedTimestamp, 10);
+                const oneHour = 60 * 60 * 1000; // 1 jam dalam milidetik
+                
+                if (elapsed > oneHour) {
+                    localStorage.removeItem('gemini_api_key');
+                    localStorage.removeItem('gemini_api_key_timestamp');
+                    
+                    const keyInput = document.getElementById('input-api-key');
+                    if (keyInput) {
+                        keyInput.value = '';
+                    }
+                    if (document.getElementById('startup_api_key_input')) {
+                        document.getElementById('startup_api_key_input').value = '';
+                    }
+                    
+                    updateApiKeyTimer();
+                    checkBothKeysExpired();
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Fungsi cek kadaluarsa API Key Mistral (1 jam)
+        function checkMistralApiKeyExpiration() {
+            const savedApiKey = localStorage.getItem('mistral_api_key');
+            const savedTimestamp = localStorage.getItem('mistral_api_key_timestamp');
+            
+            if (savedApiKey && savedTimestamp) {
+                const elapsed = Date.now() - parseInt(savedTimestamp, 10);
+                const oneHour = 60 * 60 * 1000;
+                
+                if (elapsed > oneHour) {
+                    localStorage.removeItem('mistral_api_key');
+                    localStorage.removeItem('mistral_api_key_timestamp');
+                    
+                    const keyInput = document.getElementById('input-mistral-api-key');
+                    if (keyInput) {
+                        keyInput.value = '';
+                    }
+                    if (document.getElementById('startup_mistral_api_key_input')) {
+                        document.getElementById('startup_mistral_api_key_input').value = '';
+                    }
+                    
+                    updateMistralApiKeyTimer();
+                    checkBothKeysExpired();
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function checkBothKeysExpired() {
+            const geminiKey = localStorage.getItem('gemini_api_key');
+            const mistralKey = localStorage.getItem('mistral_api_key');
+            if (!geminiKey && !mistralKey) {
+                document.getElementById('startup-api-key-modal').style.display = 'flex';
+            }
+        }
+
+        // Fungsi pembaruan hitung mundur API Key Gemini timer
+        function updateApiKeyTimer() {
+            const timerEl = document.getElementById('api_key_timer');
+            if (!timerEl) return;
+            
+            const savedApiKey = localStorage.getItem('gemini_api_key');
+            const savedTimestamp = localStorage.getItem('gemini_api_key_timestamp');
+            
+            if (savedApiKey && savedTimestamp) {
+                const elapsed = Date.now() - parseInt(savedTimestamp, 10);
+                const oneHour = 60 * 60 * 1000;
+                const remaining = oneHour - elapsed;
+                
+                if (remaining > 0) {
+                    const hours = Math.floor(remaining / (3600 * 1000));
+                    const minutes = Math.floor((remaining % (3600 * 1000)) / (60 * 1000));
+                    const seconds = Math.floor((remaining % (60 * 1000)) / 1000);
+                    
+                    const pad = (num) => String(num).padStart(2, '0');
+                    timerEl.innerText = `(${hours}:${pad(minutes)}:${pad(seconds)}) Menit`;
+                    timerEl.style.display = 'inline';
+                    return;
+                }
+            }
+            timerEl.style.display = 'none';
+            timerEl.innerText = '';
+        }
+
+        // Fungsi pembaruan hitung mundur API Key Mistral timer
+        function updateMistralApiKeyTimer() {
+            const timerEl = document.getElementById('mistral_api_key_timer');
+            if (!timerEl) return;
+            
+            const savedApiKey = localStorage.getItem('mistral_api_key');
+            const savedTimestamp = localStorage.getItem('mistral_api_key_timestamp');
+            
+            if (savedApiKey && savedTimestamp) {
+                const elapsed = Date.now() - parseInt(savedTimestamp, 10);
+                const oneHour = 60 * 60 * 1000;
+                const remaining = oneHour - elapsed;
+                
+                if (remaining > 0) {
+                    const hours = Math.floor(remaining / (3600 * 1000));
+                    const minutes = Math.floor((remaining % (3600 * 1000)) / (60 * 1000));
+                    const seconds = Math.floor((remaining % (60 * 1000)) / 1000);
+                    
+                    const pad = (num) => String(num).padStart(2, '0');
+                    timerEl.innerText = `(${hours}:${pad(minutes)}:${pad(seconds)}) Menit`;
+                    timerEl.style.display = 'inline';
+                    return;
+                }
+            }
+            timerEl.style.display = 'none';
+            timerEl.innerText = '';
+        }
+
+        // Fungsi hapus/reset API Key Gemini
+        function clearApiKey() {
+            localStorage.removeItem('gemini_api_key');
+            localStorage.removeItem('gemini_api_key_timestamp');
+            
+            const keyInput = document.getElementById('input-api-key');
+            if (keyInput) {
+                keyInput.value = '';
+            }
+            if (document.getElementById('startup_api_key_input')) {
+                document.getElementById('startup_api_key_input').value = '';
+            }
+            
+            updateApiKeyTimer();
+            checkBothKeysExpired();
+        }
+
+        // Fungsi hapus/reset API Key Mistral
+        function clearMistralApiKey() {
+            localStorage.removeItem('mistral_api_key');
+            localStorage.removeItem('mistral_api_key_timestamp');
+            
+            const keyInput = document.getElementById('input-mistral-api-key');
+            if (keyInput) {
+                keyInput.value = '';
+            }
+            if (document.getElementById('startup_mistral_api_key_input')) {
+                document.getElementById('startup_mistral_api_key_input').value = '';
+            }
+            
+            updateMistralApiKeyTimer();
+            checkBothKeysExpired();
+        }
+
+    // Init: Ambil API Key dari localStorage saat halaman diload
+    document.addEventListener("DOMContentLoaded", () => {
+        // Hapus API Key jika sudah lebih dari 1 jam
+        checkApiKeyExpiration();
+        checkMistralApiKeyExpiration();
+        updateApiKeyTimer();
+        updateMistralApiKeyTimer();
+
+        const savedKey = localStorage.getItem("gemini_api_key");
+        const savedMistralKey = localStorage.getItem("mistral_api_key");
+        const keyInputInit = document.getElementById("input-api-key");
+        const mistralKeyInputInit = document.getElementById("input-mistral-api-key");
+        
+        // Cek jika API Key sudah ada, jika tidak ada tampilkan pop up sebelum masuk aplikasi
+        if (!savedKey && !savedMistralKey) {
+            document.getElementById('startup-api-key-modal').style.display = 'flex';
+        } else {
+            if (keyInputInit && savedKey) {
+                keyInputInit.value = savedKey;
+            }
+            if (mistralKeyInputInit && savedMistralKey) {
+                mistralKeyInputInit.value = savedMistralKey;
+            }
+        }
+
+        // Setup Api key toggle visibility di setup screen
+        const toggleBtn = document.getElementById("toggle-api-key");
+        const keyInput = document.getElementById("input-api-key");
+        if (toggleBtn && keyInput) {
+            toggleBtn.addEventListener("click", () => {
+                if (keyInput.type === "password") {
+                    keyInput.type = "text";
+                    toggleBtn.innerText = "🔒";
+                } else {
+                    keyInput.type = "password";
+                    toggleBtn.innerText = "👁️";
+                }
+            });
+        }
+
+        // Setup Mistral Api key toggle visibility di setup screen
+        const toggleMistralBtn = document.getElementById("toggle-mistral-api-key");
+        const mistralKeyInput = document.getElementById("input-mistral-api-key");
+        if (toggleMistralBtn && mistralKeyInput) {
+            toggleMistralBtn.addEventListener("click", () => {
+                if (mistralKeyInput.type === "password") {
+                    mistralKeyInput.type = "text";
+                    toggleMistralBtn.innerText = "🔒";
+                } else {
+                    mistralKeyInput.type = "password";
+                    toggleMistralBtn.innerText = "👁️";
+                }
+            });
+        }
+
+        // Setup Api key toggle visibility di startup modal
+        const toggleStartupBtn = document.getElementById("toggle-startup-api-key");
+        const startupKeyInput = document.getElementById("startup_api_key_input");
+        if (toggleStartupBtn && startupKeyInput) {
+            toggleStartupBtn.addEventListener("click", () => {
+                if (startupKeyInput.type === "password") {
+                    startupKeyInput.type = "text";
+                    toggleStartupBtn.innerText = "🔒";
+                } else {
+                    startupKeyInput.type = "password";
+                    toggleStartupBtn.innerText = "👁️";
+                }
+            });
+        }
+
+        // Setup Mistral Api key toggle visibility di startup modal
+        const toggleStartupMistralBtn = document.getElementById("toggle-startup-mistral-api-key");
+        const startupMistralKeyInput = document.getElementById("startup_mistral_api_key_input");
+        if (toggleStartupMistralBtn && startupMistralKeyInput) {
+            toggleStartupMistralBtn.addEventListener("click", () => {
+                if (startupMistralKeyInput.type === "password") {
+                    startupMistralKeyInput.type = "text";
+                    toggleStartupMistralBtn.innerText = "🔒";
+                } else {
+                    startupMistralKeyInput.type = "password";
+                    toggleStartupMistralBtn.innerText = "👁️";
+                }
+            });
+        }
+
+        // Event listener tombol hapus API Key di setup screen
+        const clearBtn = document.getElementById("clear-api-key");
+        if (clearBtn) {
+            clearBtn.addEventListener("click", clearApiKey);
+        }
+
+        // Event listener tombol hapus Mistral API Key di setup screen
+        const clearMistralBtn = document.getElementById("clear-mistral-api-key");
+        if (clearMistralBtn) {
+            clearMistralBtn.addEventListener("click", clearMistralApiKey);
+        }
+
+        // Handle press Enter pada startup input
+        if (startupKeyInput) {
+            startupKeyInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    confirmSaveStartupKey();
+                }
+            });
+        }
+
+        if (startupMistralKeyInput) {
+            startupMistralKeyInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    confirmSaveStartupKey();
+                }
+            });
+        }
+
+        // Simpan API Key ke Local Storage secara real-time saat diketik di setup screen
+        if (keyInput) {
+            keyInput.addEventListener('input', function(e) {
+                localStorage.setItem('gemini_api_key', e.target.value);
+                if (e.target.value) {
+                    localStorage.setItem('gemini_api_key_timestamp', Date.now().toString());
+                } else {
+                    localStorage.removeItem('gemini_api_key_timestamp');
+                }
+                updateApiKeyTimer();
+            });
+        }
+
+        if (mistralKeyInput) {
+            mistralKeyInput.addEventListener('input', function(e) {
+                localStorage.setItem('mistral_api_key', e.target.value);
+                if (e.target.value) {
+                    localStorage.setItem('mistral_api_key_timestamp', Date.now().toString());
+                } else {
+                    localStorage.removeItem('mistral_api_key_timestamp');
+                }
+                updateMistralApiKeyTimer();
+            });
+        }
+
+        // Cek kadaluarsa API Key secara berkala setiap 1 detik untuk menghitung mundur waktu
+        setInterval(() => {
+            checkApiKeyExpiration();
+            checkMistralApiKeyExpiration();
+            updateApiKeyTimer();
+            updateMistralApiKeyTimer();
+        }, 1000);
+    });
+
+    function showModal(title, message) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-message').innerText = message;
+        document.getElementById('custom-modal').style.display = 'flex';
+    }
+    function closeModal() {
+        document.getElementById('custom-modal').style.display = 'none';
+    }
+
+    // Fungsi untuk menampilkan pesan peringatan dengan durasi dinamis & klik untuk tutup
+    function showMessage(msg) {
+        const alertBox = document.getElementById('custom-alert');
+        alertBox.innerText = msg;
+        alertBox.style.display = 'block';
+        
+        // Tutup alert saat diklik oleh user
+        alertBox.onclick = () => {
+            alertBox.style.display = 'none';
+        };
+        
+        // Durasi minimum 3 detik, bertambah sesuai panjang karakter pesan
+        const duration = Math.max(3000, msg.length * 80);
+        
+        clearTimeout(alertTimeout);
+        alertTimeout = setTimeout(() => {
+            alertBox.style.display = 'none';
+        }, duration);
+    }
+    
+    // --- GEMINI & MISTRAL AI AUTO GENERATION WITH RETRY SYSTEM ---
+    async function fetchWithRetry(url, options, maxRetries = 5) {
+        let retries = 0;
+        while (retries < maxRetries) {
+            try {
+                const response = await fetch(url, options);
+                if (response.ok) return response;
+                
+                if (response.status === 429) {
+                    throw new Error("LIMIT_EXCEEDED");
+                }
+                if (response.status === 400 || response.status === 403) {
+                    throw new Error("INVALID_KEY");
+                }
+                
+                throw new Error(`HTTP error! status: ${response.status}`);
+            } catch (error) {
+                if (error.message === "LIMIT_EXCEEDED" || error.message === "INVALID_KEY") {
+                    throw error;
+                }
+                
+                retries++;
+                if (retries >= maxRetries) {
+                    throw new Error("Koneksi AI terputus. Silakan periksa kembali pengaturan jaringan Anda.");
+                }
+                await new Promise(resolve => setTimeout(resolve, Math.pow(2, retries) * 1000));
+            }
+        }
+    }
+
+    // Fungsi Terkoneksi API AI untuk Generasi Konten Nyata
+    async function fetchGeminiData(kelas, semester, mapel, bab, subbab) {
+        const selectedModel = document.getElementById('api_model') ? document.getElementById('api_model').value : 'gemini-2.5-flash';
+        const isMistral = selectedModel.startsWith('mistral-') || selectedModel.startsWith('open-mistral-');
+
+        // Selesaikan pencarian API Key
+        let activeApiKey = '';
+        if (isMistral) {
+            const mistralKeyInput = document.getElementById('input-mistral-api-key') ? document.getElementById('input-mistral-api-key').value.trim() : '';
+            activeApiKey = mistralKeyInput || localStorage.getItem('mistral_api_key');
+            if (activeApiKey) {
+                localStorage.setItem("mistral_api_key", activeApiKey);
+                localStorage.setItem("mistral_api_key_timestamp", Date.now().toString());
+            }
+        } else {
+            const geminiKeyInput = document.getElementById('input-api-key') ? document.getElementById('input-api-key').value.trim() : '';
+            activeApiKey = geminiKeyInput || localStorage.getItem('gemini_api_key');
+            if (activeApiKey) {
+                localStorage.setItem("gemini_api_key", activeApiKey);
+                localStorage.setItem("gemini_api_key_timestamp", Date.now().toString());
+            }
+        }
+
+        if (!activeApiKey) {
+            if (isMistral) {
+                throw new Error("API Key Mistral kosong. Harap masukkan API Key Anda agar aplikasi bisa menghubungkan AI.");
+            } else {
+                throw new Error("API Key Gemini kosong. Harap masukkan API Key Anda agar aplikasi bisa menghubungkan AI.");
+            }
+        }
+
+        const mapelPlus = encodeURIComponent(mapel).replace(/%20/g, "+");
+        const kelasPlus = encodeURIComponent(kelas).replace(/%20/g, "+");
+        const babPlus = encodeURIComponent(bab).replace(/%20/g, "+");
+        const subbabPlus = encodeURIComponent(subbab).replace(/%20/g, "+");
+
+        const promptText = `Sebagai guru profesional, buatkan dokumen administrasi pembelajaran lengkap untuk:
+        Kelas: ${kelas}
+        Semester: ${semester}
+        Mata Pelajaran: ${mapel}
+        Bab: ${bab}
+        Sub-bab: ${subbab}
+        
+        Instruksi pembuatan konten (WAJIB menggunakan format HTML murni tanpa markdown/backticks):
+        1. 'materi_html': Penjelasan materi pelajaran yang SANGAT DETAIL, informatif, dan valid secara fakta. (Gunakan <h3>, <p>, <ul>).
+        2. 'rekomendasi_media_html': Buat 3 rekomendasi media pembelajaran digital. WAJIB sertakan elemen ini (Gunakan <ol> dan <li>):
+           - Media 1 (Video YouTube): Berikan ide video. TAMPILKAN pemutar videonya langsung menggunakan iframe pencarian YouTube ini, dan berikan link teks di bawahnya untuk ekspor Word. Gunakan format persis seperti ini (Ganti spasi pada URL/link dengan tanda +):
+             <div style="margin: 15px 0;">
+                <iframe width="100%" height="350" src="https://www.youtube.com/embed?listType=search&list=Materi+${mapelPlus}+Kelas+${kelasPlus}+${babPlus}+${subbabPlus}" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="border-radius:12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"></iframe>
+                <br><a href="https://www.youtube.com/results?search_query=Materi+${mapelPlus}+Kelas+${kelasPlus}+${babPlus}+${subbabPlus}" target="_blank" style="color:#2563EB; font-weight:bold; text-decoration:underline;">▶️ Tonton / Buka di YouTube</a>
+             </div>
+           - Media 2 (Game Edukasi Wordwall): Berikan ide game interaktifnya, lalu buatkan link: <a href="https://wordwall.net/community?query=${babPlus}+${mapelPlus}+Kelas+${kelasPlus}" target="_blank" style="color:#2563EB; font-weight:bold; text-decoration:underline;">🎮 Cari Game di Wordwall</a>.
+           - Media 3 (Artikel/Website Edukasi): Berikan rekomendasi bacaan, lalu buatkan link: <a href="https://www.google.com/search?q=Materi+${mapelPlus}+Kelas+${kelasPlus}+${babPlus}+${subbabPlus}" target="_blank" style="color:#2563EB; font-weight:bold; text-decoration:underline;">🌐 Cari Artikel di Google</a>.
+        3. 'lkpd_html': Buat Asesmen Diagnostik & Lembar Kerja Peserta Didik (LKPD). WAJIB gunakan tag <table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; width:100%;"> yang rapi. Di dalam tabel ini, WAJIB sertakan 3 bagian berikut:
+           - Bagian A (Situs Pencari LKPD): Berikan link otomatis agar guru bisa mencari lembar soal/LKPD interaktif dengan format ini: <a href="https://www.liveworksheets.com/search?keys=${mapelPlus}+Kelas+${kelasPlus}+${babPlus}" target="_blank" style="color:#2563EB; font-weight:bold; text-decoration:underline;">📝 Cari Template Soal LKPD di Liveworksheets</a> dan <a href="https://www.google.com/search?q=LKPD+${mapelPlus}+Kelas+${kelasPlus}+${babPlus}+pdf" target="_blank" style="color:#2563EB; font-weight:bold; text-decoration:underline;">🔎 Cari Dokumen LKPD PDF di Google</a>.
+           - Bagian B (Asesmen Diagnostik): WAJIB buat TEPAT 10 "Pertanyaan Pemantik" yang relevan dengan topik untuk memancing nalar kritis anak sebelum belajar.
+           - Bagian C (Aktivitas Kelompok): Buatkan studi kasus, dan berikan "Contoh Perilaku NYATA / Penerapan Sehari-hari" yang sangat relevan dengan materi ini untuk dianalisis oleh siswa.
+        4. 'penilaian_html': WAJIB keluarkan kode HTML persis seperti berikut ini untuk rubrik penilaian (jangan ubah isinya, ini format baku Instrumen Rubrik Penilaian Deep Learning dan Pengamatan DPL):
+           <div style='text-align: center; font-weight: bold; margin-bottom: 15px;'>INSTRUMEN PENILAIAN</div>
+           <p style='font-weight: bold; margin-bottom: 5px;'>1. PENILAIAN PENDEKATAN</p>
+           <div style='text-align: center; font-weight: bold; margin-bottom: 15px;'>Instrumen Rubrik Penilaian Deep Learning</div>
+           <p>A. Mindful Learning (Pembelajaran dengan Kesadaran Penuh)</p>
+           <table border='1' cellpadding='10' cellspacing='0' style='border-collapse: collapse; width:100%; margin-bottom: 25px;'>
+               <tr style='background-color: #C5E0B4;'>
+                   <th style='width: 30%; text-align: left;'>Aspek Penilaian</th>
+                   <th style='width: 50%; text-align: left;'>Indikator</th>
+                   <th style='width: 20%; text-align: center;'>Skor 1-4</th>
+               </tr>
+               <tr><td>Fokus dan Konsentrasi</td><td>Siswa menunjukkan perhatian penuh saat kegiatan belajar berlangsung</td><td></td></tr>
+               <tr><td>Kesadaran Diri</td><td>Siswa mampu mengenali perasaannya and mengelola emosi saat belajar</td><td></td></tr>
+               <tr><td>Kesadaran Situasional</td><td>Siswa menyadari konteks pembelajaran dan berperilaku sesuai situasi</td><td></td></tr>
+               <tr><td>Sikap Reflektif</td><td>Siswa merefleksikan pemahamannya dan memperbaiki kekeliruan</td><td></td></tr>
+           </table>
+           <p>B. Meaningful Learning (Pembelajaran Bermakna)</p>
+           <table border='1' cellpadding='10' cellspacing='0' style='border-collapse: collapse; width:100%; margin-bottom: 25px;'>
+               <tr style='background-color: #C5E0B4;'>
+                   <th style='width: 30%; text-align: left;'>Aspek Penilaian</th>
+                   <th style='width: 50%; text-align: left;'>Indikator</th>
+                   <th style='width: 20%; text-align: center;'>Skor 1-4</th>
+               </tr>
+               <tr><td>Keterkaitan Materi</td><td>Siswa mampu menghubungkan materi baru dengan pengalaman atau pengetahuan lama</td><td></td></tr>
+               <tr><td>Pemahaman Konsep</td><td>Siswa menjelaskan konsep secara logis dan tidak hanya menghafal</td><td></td></tr>
+               <tr><td>Aplikasi Kontekstual</td><td>Siswa mampu mengaitkan konsep dengan kehidupan nyata atau masalah aktual</td><td></td></tr>
+               <tr><td>Keterlibatan Aktif</td><td>Siswa aktif bertanya, menjawab, atau terlibat dalam diskusi bermakna</td><td></td></tr>
+           </table>
+           <p>C. Joyful Learning (Pembelajaran Menyenangkan)</p>
+           <table border='1' cellpadding='10' cellspacing='0' style='border-collapse: collapse; width:100%; margin-bottom: 25px;'>
+               <tr style='background-color: #C5E0B4;'>
+                   <th style='width: 30%; text-align: left;'>Aspek Penilaian</th>
+                   <th style='width: 50%; text-align: left;'>Indikator</th>
+                   <th style='width: 20%; text-align: center;'>Skor 1-4</th>
+               </tr>
+               <tr><td>Antusiasme dan Ekspresi Positif</td><td>Siswa tampak senang, tersenyum, tertawa, atau menunjukkan semangat</td><td></td></tr>
+               <tr><td>Minat dan Partisipasi</td><td>Siswa berpartisipasi aktif tanpa paksaan</td><td></td></tr>
+               <tr><td>Lingkungan Belajar Nyaman</td><td>Siswa merasa aman untuk bertanya, mencoba, atau salah</td><td></td></tr>
+               <tr><td>Respon terhadap Kegiatan Menarik</td><td>Siswa menunjukkan keterlibatan tinggi dalam kegiatan kreatif atau permainan edukatif</td><td></td></tr>
+           </table>
+           <p style='font-size: 11pt; margin-bottom: 5px;'>Keterangan Skor:</p>
+           <p style='font-size: 11pt; margin: 2px 0;'>1 = Tidak Terlihat</p>
+           <p style='font-size: 11pt; margin: 2px 0;'>2 = Terlihat Kadang-kadang</p>
+           <p style='font-size: 11pt; margin: 2px 0;'>3 = Terlihat Sering</p>
+           <p style='font-size: 11pt; margin: 2px 0;'>4 = Terlihat Konsisten</p>
+           
+           <div style='margin-top: 50px; text-align: center; font-weight: bold; font-size: 13pt;'>Pengamatan Ketercapaian DPL</div>
+           <div style='text-align: center; font-weight: bold; margin-bottom: 20px; font-size: 13pt;'>Penilaian Sikap: ${mapel}</div>
+           <table border='1' cellpadding='8' cellspacing='0' style='border-collapse: collapse; width:100%; margin-bottom: 20px;'>
+               <tr>
+                   <td style='width: 35%; vertical-align: top;'><strong>Nama Guru :</strong><br><br><strong>Nama Sekolah :</strong></td>
+                   <td style='width: 25%; text-align: center; vertical-align: middle;'><strong>Mata Pelajaran:</strong><br>${mapel}</td>
+                   <td style='width: 20%; text-align: center; vertical-align: middle;'><strong>Kelas</strong><br>${kelas}</td>
+                   <td style='width: 20%; text-align: center; vertical-align: middle;'><strong>Jumlah JP/ Tatap Muka:</strong><br>2x35 menit</td>
+               </tr>
+           </table>
+           <table border='0' cellpadding='5' cellspacing='0' style='width:100%; margin-bottom: 20px;'>
+               <tr><td style='width: 25%; font-weight: bold;'>Hari, Tanggal</td><td style='width: 75%;'>: ....................................................................</td></tr>
+               <tr><td style='font-weight: bold;'>Pertemuan Ke</td><td>: ....................................................................</td></tr>
+               <tr><td style='font-weight: bold;'>Materi Pembelajaran</td><td>: ${bab} - ${subbab}</td></tr>
+           </table>
+           <table border='1' cellpadding='5' cellspacing='0' style='border-collapse: collapse; width:100%; text-align: center;'>
+               <tr>
+                   <th rowspan='3' style='width: 5%;'>No</th>
+                   <th rowspan='3' style='width: 25%;'>Nama Peserta Didik</th>
+                   <th colspan='8'>Kriteria Sikap</th>
+               </tr>
+               <tr>
+                   <th colspan='2' style='width: 17.5%;'>Beriman dan bertaqwa kepada Tuhan YME</th>
+                   <th colspan='2' style='width: 17.5%;'>Penalaran Kritis</th>
+                   <th colspan='2' style='width: 17.5%;'>Kolaborasi</th>
+                   <th colspan='2' style='width: 17.5%;'>Komunikasi</th>
+               </tr>
+               <tr>
+                   <th>Ya</th><th>Tidak</th><th>Ya</th><th>Tidak</th><th>Ya</th><th>Tidak</th><th>Ya</th><th>Tidak</th>
+               </tr>
+               <tr><td>1</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>2</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>3</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>4</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>5</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>6</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>7</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>8</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>9</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>10</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>11</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>12</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>13</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>14</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>15</td><td style='text-align: left;'>..............................</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+           </table>
+           <p style='font-weight: bold; margin-top: 30px; margin-bottom: 5px;'>2. PENILAIAN SIKAP</p>
+           <div style='text-align: center; font-weight: bold; margin-bottom: 15px;'>Instrumen Rubrik Penilaian Sikap</div>
+           <table border='1' cellpadding='10' cellspacing='0' style='border-collapse: collapse; width:100%; margin-bottom: 25px;'>
+               <tr style='background-color: #C5E0B4;'>
+                   <th style='width: 30%; text-align: center;'>Dimensi</th>
+                   <th style='width: 40%; text-align: center;'>Indikator</th>
+                   <th style='width: 30%; text-align: center;'>Skor</th>
+               </tr>
+               <tr>
+                   <td style='vertical-align: top;'>Keimanan dan Ketakwaan terhadap Tuhan YME, Kemampuan individu untuk memiliki keyakinan yang kuat kepada Tuhan dan menghayati nilai-nilai spiritual dalam kehidupan sehari-hari.</td>
+                   <td style='vertical-align: top;'><ol style='margin-top: 0; padding-left: 15px;'><li>Aktif berpartisipasi Mengikuti pembelajaran dengan baik.</li><li>Menyelesaikan LKPD dan soal evaluasi sumatif dengan baik.</li></ol></td>
+                   <td style='vertical-align: top;'><ol style='margin-top: 0; padding-left: 15px;'><li>Skor 2 jika memenuhi 2 indikator.</li><li>Skor 1 jika memenuhi 1 indikator.</li><li>Skor 0 jika tidak memenuhi indikator.</li></ol></td>
+               </tr>
+               <tr>
+                   <td style='vertical-align: top;'>Penalaran Kritis, dengan cara melatih peserta didik dengan pertanyaan-pertanyaan dalam peristiwa kehidupan sehari-hari yang berhubungan dengan topik materi.</td>
+                   <td style='vertical-align: top;'><ol style='margin-top: 0; padding-left: 15px;'><li>Aktif berpartisipasi Mengikuti pembelajaran dengan baik.</li><li>Menyelesaikan LKPD dan soal evaluasi sumatif dengan baik.</li></ol></td>
+                   <td style='vertical-align: top;'><ol style='margin-top: 0; padding-left: 15px;'><li>Skor 2 jika memenuhi 2 indikator.</li><li>Skor 1 jika memenuhi 1 indikator.</li><li>Skor 0 jika tidak memenuhi indikator.</li></ol></td>
+               </tr>
+               <tr>
+                   <td style='vertical-align: top;'>Kolaborasi dengan cara dapat melakukan kegiatan secara bersama-sama dengan sukarela agar kegiatan yang dikerjakan dapat berjalan lancar, mudah, dan ringan.</td>
+                   <td style='vertical-align: top;'><ol style='margin-top: 0; padding-left: 15px;'><li>Melaksanakan tugas kelompok bersama secara kolaborasi.</li><li>Melakukan kepedulian terhadap kelompok.</li></ol></td>
+                   <td style='vertical-align: top;'><ol style='margin-top: 0; padding-left: 15px;'><li>Skor 2 jika memenuhi 2 indikator.</li><li>Skor 1 jika memenuhi 1 indikator.</li><li>Skor 0 jika tidak memenuhi indikator.</li></ol></td>
+               </tr>
+               <tr>
+                   <td style='vertical-align: top;'>Berkebhinekaan global dengan cara melatih peserta didik tidak membedakan teman ketika kelompok diskusi dan praktikum.</td>
+                   <td style='vertical-align: top;'><ol style='margin-top: 0; padding-left: 15px;'><li>Memelihara hubungan baik dengan guru dan teman.</li><li>Tidak membeda-bedakan teman.</li></ol></td>
+                   <td style='vertical-align: top;'><ol style='margin-top: 0; padding-left: 15px;'><li>Skor 2 jika memenuhi 2 indikator.</li><li>Skor 1 jika memenuhi 1 indikator.</li><li>Skor 0 jika tidak memenuhi indikator.</li></ol></td>
+               </tr>
+           </table>
+           <p style='font-weight: bold; margin-top: 30px; margin-bottom: 5px;'>3. PENILAIAN FORMATIF</p>
+           <div style='font-weight: bold; margin-bottom: 15px;'>Instrumen Penilaian Keterampilan</div>
+           <table border='0' cellpadding='3' cellspacing='0' style='width:100%; margin-bottom: 15px; text-align: left;'>
+               <tr><td style='width: 25%; vertical-align: top;'>Bentuk Penilaian</td><td style='vertical-align: top;'>: non tes (menyajikan informasi dalam lembar kerja)</td></tr>
+               <tr><td style='vertical-align: top;'>Instrumen Penilaian</td><td style='vertical-align: top;'>: rubrik</td></tr>
+               <tr><td style='vertical-align: top;'>Capaian Pembelajaran</td><td style='vertical-align: top;'>: [Tuliskan secara dinamis Capaian Pembelajaran (CP) yang sangat relevan dan spesifik untuk Kelas ${kelas}, Semester ${semester}, Mapel ${mapel}, Bab ${bab}, dan Sub-bab ${subbab}]</td></tr>
+           </table>
+           <p style='margin-bottom: 5px;'>Dalam penilaian melalui penugasan ini, peserta didik dinilai berdasarkan pada:</p>
+           <ol type='a' style='margin-top: 0; padding-left: 20px; margin-bottom: 15px;'>
+               <li>Terampil dalam menemukan konsep penyelesaian LKPD</li>
+               <li>Terampil dalam menyajikan LKPD</li>
+               <li>Terampil dalam mengkomunikasikan hasil diskusi</li>
+           </ol>
+           <table border='1' cellpadding='10' cellspacing='0' style='border-collapse: collapse; width:100%; margin-bottom: 25px;'>
+               <tr style='background-color: #C5E0B4;'>
+                   <th style='width: 5%; text-align: center;'>No</th>
+                   <th style='width: 20%; text-align: center;'>Kriteria</th>
+                   <th style='width: 18.75%; text-align: center;'>Sangat Baik<br>(4)</th>
+                   <th style='width: 18.75%; text-align: center;'>Baik<br>(3)</th>
+                   <th style='width: 18.75%; text-align: center;'>Cukup<br>(2)</th>
+                   <th style='width: 18.75%; text-align: center;'>Perlu Bimbingan<br>(1)</th>
+               </tr>
+               <tr>
+                   <td style='text-align: center; vertical-align: top;'>1</td>
+                   <td style='vertical-align: top;'>Terampil dalam<br><br>Menemukan konsep Penyelesaian LKPD</td>
+                   <td style='vertical-align: top;'>Mampu Menyelesaikan LKPD sampai selesai dan Benar</td>
+                   <td style='vertical-align: top;'>Mampu Menyelesaikan LKPD sampai Selesai Walaupun Jawaban kurang tepat</td>
+                   <td style='vertical-align: top;'>Hanya menyelesaikan langkah awal yang dipahami saja</td>
+                   <td style='vertical-align: top;'>Belum mampu menyelesaikan LKPD</td>
+               </tr>
+               <tr>
+                   <td style='text-align: center; vertical-align: top;'>2</td>
+                   <td style='vertical-align: top;'>Terampil dalam<br><br>menyajikan LKPD.</td>
+                   <td style='vertical-align: top;'>LKPD dikerjakan dan ditulis dengan sangat rapi dan tersusun dengan jelas serta tepat.</td>
+                   <td style='vertical-align: top;'>LKPD dikerjakan dan Disajikan dengan rapi serta sedikit tepat.</td>
+                   <td style='vertical-align: top;'>LKPD dikerjakan and disajikan dengan cukup rapi serta lebih banyak yang tepat.</td>
+                   <td style='vertical-align: top;'>LKPD dikerjakan dan disajikan dengan tidak rapi dan sulit dipahami.</td>
+               </tr>
+               <tr>
+                   <td style='text-align: center; vertical-align: top;'>3</td>
+                   <td style='vertical-align: top;'>Terampil dalam Mengkomunikasikan<br>hasil diskusi</td>
+                   <td style='vertical-align: top;'>Tidak terlihat ragu-ragu dan suara dapat terdengar di seluruh bagian kelas.</td>
+                   <td style='vertical-align: top;'>Terlihat ragu-ragu dan suara kurang dapat terdengar dari seluruh bagian Kelas</td>
+                   <td style='vertical-align: top;'>Memerlukan bantuan guru dan suara kurang dapat terdengar dari seluruh bagian kelas</td>
+                   <td style='vertical-align: top;'>Tidak menunjukkan kepercayaan diri dan suara tidak dapat terdengar dari seluruh bagian kelas</td>
+               </tr>
+           </table>
+           
+           <p style='font-weight: bold; margin-top: 30px; margin-bottom: 15px; text-align: left;'>Lembar Penilaian Ketrampilan</p>
+           <div style='text-align: center; font-weight: bold; margin-bottom: 15px;'>Penilaian Keterampilan</div>
+           <table border='1' cellpadding='5' cellspacing='0' style='border-collapse: collapse; width:100%; margin-bottom: 25px; text-align: center;'>
+               <tr>
+                   <th rowspan='2' style='width: 5%;'>No</th>
+                   <th rowspan='2' style='width: 25%;'>Nama</th>
+                   <th colspan='3'>Kriteria</th>
+                   <th colspan='3'>Kriteria</th>
+                   <th colspan='3'>Kriteria</th>
+                   <th rowspan='2' style='width: 10%;'>Nilai Akhir</th>
+               </tr>
+               <tr>
+                   <th>3</th><th>2</th><th>1</th>
+                   <th>3</th><th>2</th><th>1</th>
+                   <th>3</th><th>2</th><th>1</th>
+               </tr>
+               <tr><td>1</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>2</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>3</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>4</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>5</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>6</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>7</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>8</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>9</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td>10</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+               <tr><td style='font-weight: bold;'>dst</td><td style='text-align: left;'></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+           </table>
+           
+           <p style='font-weight: bold; margin-bottom: 15px;'>Keterangan:</p>
+           <p style='margin-bottom: 15px;'>Kriteria 1: Terampil dalam menemukan konsep penyelesaian LKPD</p>
+           <p style='margin-bottom: 15px;'>Kriteria 2: Terampil dalam menyajikan LKPD</p>
+           <p style='margin-bottom: 15px;'>Kriteria 3: Terampil dalam mengkomunikasikan hasil diskusi</p>
+           <p style='font-weight: bold; margin-top: 15px; margin-bottom: 40px;'>Rumus = _________________________</p>
+           
+           <p style='font-weight: bold; margin-bottom: 15px;'>Konversi Nilai :</p>
+           <table border='0' cellpadding='3' cellspacing='0' style='width:100%; text-align: left;'>
+               <tr><td style='width: 15%; padding-bottom: 10px;'>Sangat baik (A)</td><td style='padding-bottom: 10px;'>= Memperoleh skor 87 &lt; skor &le; 100</td></tr>
+               <tr><td style='padding-bottom: 10px;'>Baik (B)</td><td style='padding-bottom: 10px;'>= Memperoleh skor 77 &lt; skor &le; 87</td></tr>
+               <tr><td style='padding-bottom: 10px;'>Cukup (C)</td><td style='padding-bottom: 10px;'>= Memperoleh skor 67 &lt; skor &le; 77</td></tr>
+               <tr><td style='padding-bottom: 10px;'>Kurang (D)</td><td style='padding-bottom: 10px;'>= Memperoleh skor&le;67</td></tr>
+           </table>
+        5. 'evaluasi_html': Buat lembar soal evaluasi tertulis siap cetak. WAJIB berisi persis: 10 soal Pilihan Ganda dan 5 soal Essay. Untuk Pilihan Ganda, formatnya WAJIB ke bawah menggunakan tag <ol type="1"> untuk urutan nomor soal, dan <ol type="a"> untuk opsi pilihan ganda (a,b,c,d) agar tidak menyamping. WAJIB Sertakan Kunci Jawaban Lengkap (PG dan Essay) di paling bawah.
+        6. 'soal_evaluasi_pg': Buat persis 10 soal pilihan ganda (4 opsi) untuk kuis interaktif web.
+        7. 'soal_evaluasi_essay': Buat persis 5 soal essay untuk kuis interaktif web.`;
+
+        const responseSchema = {
+            type: "OBJECT",
+            properties: {
+                materi_html: { type: "STRING" },
+                rekomendasi_media_html: { type: "STRING" },
+                lkpd_html: { type: "STRING" },
+                penilaian_html: { type: "STRING" },
+                evaluasi_html: { type: "STRING" },
+                soal_evaluasi_pg: {
+                    type: "ARRAY",
+                    items: {
+                        type: "OBJECT",
+                        properties: {
+                            no: { type: "INTEGER" },
+                            pertanyaan: { type: "STRING" },
+                            pilihan: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            },
+                            kunci_jawaban: { type: "STRING" },
+                            pembahasan: { type: "STRING" }
+                        },
+                        required: ["no", "pertanyaan", "pilihan", "kunci_jawaban", "pembahasan"]
+                    }
+                },
+                soal_evaluasi_essay: {
+                    type: "ARRAY",
+                    items: {
+                        type: "OBJECT",
+                        properties: {
+                            no: { type: "INTEGER" },
+                            pertanyaan: { type: "STRING" },
+                            jawaban_harapan: { type: "STRING" }
+                        },
+                        required: ["no", "pertanyaan", "jawaban_harapan"]
+                    }
+                }
+            },
+            required: [
+                "materi_html",
+                "rekomendasi_media_html",
+                "lkpd_html",
+                "penilaian_html",
+                "evaluasi_html",
+                "soal_evaluasi_pg",
+                "soal_evaluasi_essay"
+            ]
+        };
+
+        let url = "";
+        let options = {};
+
+        if (isMistral) {
+            url = "https://api.mistral.ai/v1/chat/completions";
+            options = {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${activeApiKey}`
+                },
+                body: JSON.stringify({
+                    model: selectedModel,
+                    messages: [
+                        {
+                            role: "user",
+                            content: promptText
+                        }
+                    ],
+                    response_format: { type: "json_object" }
+                })
+            };
+        } else {
+            url = `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent?key=${activeApiKey}`;
+            options = {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{ text: promptText }]
+                    }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: responseSchema
+                    }
+                })
+            };
+        }
+
+        const response = await fetchWithRetry(url, options);
+
+        if (!response.ok) {
+            if (response.status === 429) {
+                throw new Error("LIMIT_EXCEEDED");
+            }
+            if (response.status === 400 || response.status === 403) {
+                throw new Error("INVALID_KEY");
+            }
+            const errData = await response.json().catch(() => ({}));
+            const errMsg = errData.error?.message || response.statusText || "Unknown error";
+            throw new Error(`HTTP ${response.status}: ${errMsg}`);
+        }
+
+        const resData = await response.json();
+        let rawJsonText = "";
+        if (isMistral) {
+            if (!resData.choices || resData.choices.length === 0) {
+                throw new Error("Tidak ada respon dari model AI Mistral.");
+            }
+            rawJsonText = resData.choices[0].message.content;
+        } else {
+            if (!resData.candidates || resData.candidates.length === 0) {
+                throw new Error("Tidak ada respon dari model AI Gemini.");
+            }
+            rawJsonText = resData.candidates[0].content.parts[0].text;
+        }
+
+        rawJsonText = rawJsonText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+        const parsedData = JSON.parse(rawJsonText);
+        return parsedData;
+    }
+
+    // Fungsi Mulai Generasi AI
+    async function startAIGeneration() {
+        let selectedModel = document.getElementById('api_model') ? document.getElementById('api_model').value : 'gemini-2.5-flash';
+        
+        // Check API Keys
+        const geminiKeyInput = document.getElementById('input-api-key') ? document.getElementById('input-api-key').value.trim() : '';
+        const hasGeminiKey = !!(geminiKeyInput || localStorage.getItem('gemini_api_key'));
+
+        const mistralKeyInput = document.getElementById('input-mistral-api-key') ? document.getElementById('input-mistral-api-key').value.trim() : '';
+        const hasMistralKey = !!(mistralKeyInput || localStorage.getItem('mistral_api_key'));
+
+        // Auto-switch model if only one key is filled and selected model doesn't match
+        if (hasMistralKey && !hasGeminiKey) {
+            if (!selectedModel.startsWith('mistral-') && !selectedModel.startsWith('open-mistral-')) {
+                selectedModel = 'mistral-large-latest';
+                if (document.getElementById('api_model')) {
+                    document.getElementById('api_model').value = 'mistral-large-latest';
+                }
+            }
+        } else if (hasGeminiKey && !hasMistralKey) {
+            if (selectedModel.startsWith('mistral-') || selectedModel.startsWith('open-mistral-')) {
+                selectedModel = 'gemini-2.5-flash';
+                if (document.getElementById('api_model')) {
+                    document.getElementById('api_model').value = 'gemini-2.5-flash';
+                }
+            }
+        }
+
+        const isMistral = selectedModel.startsWith('mistral-') || selectedModel.startsWith('open-mistral-');
+
+        // Cek kadaluarsa API Key terlebih dahulu
+        if (isMistral) {
+            if (checkMistralApiKeyExpiration()) {
+                return;
+            }
+        } else {
+            if (checkApiKeyExpiration()) {
+                return;
+            }
+        }
+
+        const kelas = document.getElementById("input-kelas").value.trim();
+        const semester = document.getElementById("input-semester").value.trim();
+        const mapel = document.getElementById("input-mapel").value.trim();
+        const bab = document.getElementById("input-bab").value.trim();
+        const subbab = document.getElementById("input-subbab").value.trim();
+
+        if (!kelas || !semester || !mapel || !bab || !subbab) {
+            showMessage("Harap isi semua kolom konfigurasi pembelajaran terlebih dahulu!");
+            return;
+        }
+
+        formData = { kelas, semester, mapel, bab, subbab };
+        subBabArray = subbab.split(",").map(s => s.trim());
+        selectedAnswers = {};
+
+        // Tampilkan loading screen
+        document.getElementById("setup-screen").classList.remove("active");
+        document.getElementById("global-loading").classList.add("active");
+
+        const progressBarFill = document.getElementById('progress-bar-fill');
+        const progressTextPercent = document.getElementById('progress-text-percent');
+        
+        progressBarFill.style.width = '0%';
+        progressTextPercent.innerText = '0%';
+
+        // Simulasi Progres Bar Loading AI
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+            if (progress < 50) progress += Math.floor(Math.random() * 8) + 2;
+            else if (progress < 80) progress += Math.floor(Math.random() * 4) + 1;
+            else if (progress < 95) progress += 1;
+            
+            if (progress >= 95) progress = 95; // Tertahan di 95% sampai selesai
+            progressBarFill.style.width = `${progress}%`;
+            progressTextPercent.innerText = `${progress}%`;
+        }, 300);
+
+        try {
+            const data = await fetchGeminiData(kelas, semester, mapel, bab, subbab);
+
+            clearInterval(progressInterval);
+            progressBarFill.style.width = '100%';
+            progressTextPercent.innerText = '100%';
+
+            // Populate content ke masing-masing level
+            document.getElementById("materi-title").innerText = bab;
+            document.getElementById("info-kelas").innerText = kelas;
+            document.getElementById("info-mapel").innerText = mapel;
+            document.getElementById("materi-content").innerHTML = data.materi_html;
+
+            document.getElementById("media-content").innerHTML = data.rekomendasi_media_html;
+            document.getElementById("lkpd-content").innerHTML = data.lkpd_html;
+            document.getElementById("penilaian-content").innerHTML = data.penilaian_html;
+
+            // Simpan dokumen untuk ekspor
+            wordDocuments.materi = data.materi_html;
+            wordDocuments.media = data.rekomendasi_media_html;
+            wordDocuments.lkpd = data.lkpd_html;
+            wordDocuments.penilaian = data.penilaian_html;
+            wordDocuments.evaluasi = data.evaluasi_html;
+
+            generatedSoalPG = data.soal_evaluasi_pg || [];
+            generatedSoalEssay = data.soal_evaluasi_essay || [];
+
+            // Render kuis interaktif
+            renderQuiz();
+
+            setTimeout(() => {
+                // Pindah ke Level 1
+                currentLevel = 1;
+                document.getElementById("global-loading").classList.remove("active");
+                document.getElementById("level-1").classList.add("active");
+                
+                // Show tracker & navigation
+                document.getElementById("tracker-container").style.display = "flex";
+                document.getElementById("nav-container").style.display = "flex";
+                updateNavigation();
+                
+                showModal("Sukses Menyusun Modul!", `Bahan Ajar dengan tema "${bab}" berhasil dirancang oleh asisten AI. Silakan tinjau seluruh instrumen pada lembar pratinjau.`);
+            }, 500);
+
+        } catch (error) {
+            clearInterval(progressInterval);
+            console.error(error);
+            document.getElementById("global-loading").classList.remove("active");
+            document.getElementById("setup-screen").classList.add("active");
+            if (error.message === "LIMIT_EXCEEDED") {
+                showModal("Limit API Key Terlampaui", "Batas penggunaan (Quota Limit) API Key Anda telah terlampaui. Silakan gunakan API Key lain atau tunggu:\n\n• Sekitar 1 menit (jika terkena batas limit per menit).\n• Hingga 24 jam (jika terkena batas limit harian).");
+            } else if (error.message === "INVALID_KEY") {
+                if (isMistral) {
+                    showModal("API Key Tidak Valid", "API Key yang dimasukkan tidak valid atau tidak dikenali oleh Mistral. Silakan periksa kembali API Key dari Admin Anda.");
+                } else {
+                    showModal("API Key Tidak Valid", "API Key yang dimasukkan tidak valid atau tidak dikenali oleh Gemini. Silakan periksa kembali API Key dari Admin Anda.");
+                }
+            } else {
+                showModal("Kesalahan AI", "Terjadi kegagalan saat mencoba menyusun modul otomatis: " + error.message);
+            }
+        }
+    }
+
+    // Fungsi Render Kuis Interaktif
+    function renderQuiz() {
+        const container = document.getElementById("quiz-container");
+        container.innerHTML = "";
+
+        if (generatedSoalPG.length === 0 && generatedSoalEssay.length === 0) {
+            container.innerHTML = "<p style='color: var(--text-muted);'>Kuis tidak berhasil dibuat oleh AI. Silakan unduh Lembar Evaluasi Word.</p>";
+            return;
+        }
+
+        // Render PG
+        if (generatedSoalPG.length > 0) {
+            const pgHeader = document.createElement("h4");
+            pgHeader.style.color = "var(--primary)";
+            pgHeader.style.marginTop = "25px";
+            pgHeader.style.marginBottom = "15px";
+            pgHeader.innerText = "Bagian I: Pilihan Ganda";
+            container.appendChild(pgHeader);
+
+            generatedSoalPG.forEach((soal, qIdx) => {
+                const card = document.createElement("div");
+                card.className = "quiz-card";
+                card.id = `pg-card-${qIdx}`;
+
+                const questionText = document.createElement("div");
+                questionText.className = "quiz-question";
+                questionText.innerText = `${qIdx + 1}. ${soal.pertanyaan}`;
+                card.appendChild(questionText);
+
+                const optionsDiv = document.createElement("div");
+                optionsDiv.className = "quiz-options";
+
+                const opsiLetters = ["a", "b", "c", "d"];
+                soal.pilihan.forEach((pilihanOption, optIdx) => {
+                    const optLetter = opsiLetters[optIdx] || String.fromCharCode(97 + optIdx);
+                    
+                    const optBtn = document.createElement("div");
+                    optBtn.className = "quiz-option";
+                    optBtn.id = `opt-${qIdx}-${optLetter}`;
+                    
+                    const radio = document.createElement("input");
+                    radio.type = "radio";
+                    radio.name = `question-${qIdx}`;
+                    radio.className = "quiz-option-radio";
+                    radio.id = `radio-${qIdx}-${optLetter}`;
+                    optBtn.appendChild(radio);
+
+                    const textSpan = document.createElement("span");
+                    textSpan.innerText = `${optLetter.toUpperCase()}. ${pilihanOption}`;
+                    optBtn.appendChild(textSpan);
+
+                    optBtn.addEventListener("click", () => {
+                        // Deselect other options in this question
+                        soal.pilihan.forEach((_, tempIdx) => {
+                            const tempLetter = opsiLetters[tempIdx];
+                            const otherOpt = document.getElementById(`opt-${qIdx}-${tempLetter}`);
+                            if (otherOpt) otherOpt.classList.remove("selected");
+                            const otherRadio = document.getElementById(`radio-${qIdx}-${tempLetter}`);
+                            if (otherRadio) otherRadio.checked = false;
+                        });
+
+                        // Select this option
+                        optBtn.classList.add("selected");
+                        radio.checked = true;
+                        selectedAnswers[qIdx] = optLetter;
+                    });
+
+                    optionsDiv.appendChild(optBtn);
+                });
+
+                card.appendChild(optionsDiv);
+
+                // Feedback section (hidden initially)
+                const feedback = document.createElement("div");
+                feedback.className = "quiz-feedback";
+                feedback.id = `feedback-${qIdx}`;
+                card.appendChild(feedback);
+
+                container.appendChild(card);
+            });
+        }
+
+        // Render Essay
+        if (generatedSoalEssay.length > 0) {
+            const essayHeader = document.createElement("h4");
+            essayHeader.style.color = "var(--primary)";
+            essayHeader.style.marginTop = "35px";
+            essayHeader.style.marginBottom = "15px";
+            essayHeader.innerText = "Bagian II: Soal Uraian / Essay";
+            container.appendChild(essayHeader);
+
+            generatedSoalEssay.forEach((soal, qIdx) => {
+                const card = document.createElement("div");
+                card.className = "quiz-card";
+
+                const questionText = document.createElement("div");
+                questionText.className = "quiz-question";
+                questionText.innerText = `${qIdx + 1}. ${soal.pertanyaan}`;
+                card.appendChild(questionText);
+
+                const textarea = document.createElement("textarea");
+                textarea.className = "essay-textarea";
+                textarea.placeholder = "Tulis jawaban Anda di sini untuk latihan...";
+                textarea.id = `essay-ans-${qIdx}`;
+                card.appendChild(textarea);
+
+                const toggleKunci = document.createElement("div");
+                toggleKunci.className = "essay-kunci-toggle";
+                toggleKunci.innerText = "Tampilkan Kunci Jawaban";
+                toggleKunci.id = `toggle-kunci-${qIdx}`;
+                
+                const kunciContent = document.createElement("div");
+                kunciContent.className = "essay-kunci-content";
+                kunciContent.id = `kunci-essay-${qIdx}`;
+                kunciContent.innerHTML = `<strong>Jawaban Harapan:</strong><br>${soal.jawaban_harapan}`;
+
+                toggleKunci.addEventListener("click", () => {
+                    if (kunciContent.style.display === "block") {
+                        kunciContent.style.display = "none";
+                        toggleKunci.innerText = "Tampilkan Kunci Jawaban";
+                    } else {
+                        kunciContent.style.display = "block";
+                        toggleKunci.innerText = "Sembunyikan Kunci Jawaban";
+                    }
+                });
+
+                card.appendChild(toggleKunci);
+                card.appendChild(kunciContent);
+
+                container.appendChild(card);
+            });
+        }
+        
+        // Add submit button for interactive quiz
+        const submitBtnContainer = document.createElement("div");
+        submitBtnContainer.style.textAlign = "center";
+        submitBtnContainer.style.marginTop = "30px";
+        
+        const submitBtn = document.createElement("button");
+        submitBtn.id = "quiz-submit-btn";
+        submitBtn.style.backgroundColor = "var(--primary)";
+        submitBtn.style.padding = "14px 40px";
+        submitBtn.innerText = "Kirim Jawaban Kuis ➔";
+        submitBtn.addEventListener("click", submitQuiz);
+        submitBtnContainer.appendChild(submitBtn);
+        
+        container.appendChild(submitBtnContainer);
+    }
+
+    // Fungsi Submit Kuis & Koreksi
+    function submitQuiz() {
+        let correctCount = 0;
+        let totalPG = generatedSoalPG.length;
+
+        if (totalPG === 0) {
+            showFinalScore(100);
+            return;
+        }
+
+        // Validate that user has answered all PG questions
+        const answeredCount = Object.keys(selectedAnswers).length;
+        if (answeredCount < totalPG) {
+            showMessage(`Harap jawab semua ${totalPG} soal pilihan ganda terlebih dahulu sebelum mengirimkan kuis!`);
+            return;
+        }
+
+        generatedSoalPG.forEach((soal, qIdx) => {
+            const userAnswer = selectedAnswers[qIdx] || "";
+            const correctAnswer = (soal.kunci_jawaban || "").toLowerCase().trim();
+            const feedbackDiv = document.getElementById(`feedback-${qIdx}`);
+            
+            if (userAnswer === correctAnswer) {
+                correctCount++;
+                feedbackDiv.className = "quiz-feedback correct";
+                feedbackDiv.innerHTML = `✅ <strong>Benar!</strong> Kunci Jawaban: <strong>${correctAnswer.toUpperCase()}</strong>. ${soal.pembahasan ? `<div class="quiz-explanation">${soal.pembahasan}</div>` : ""}`;
+            } else {
+                feedbackDiv.className = "quiz-feedback incorrect";
+                feedbackDiv.innerHTML = `❌ <strong>Salah!</strong> Jawaban Anda: <strong>${userAnswer.toUpperCase()}</strong> | Kunci Jawaban: <strong>${correctAnswer.toUpperCase()}</strong>. ${soal.pembahasan ? `<div class="quiz-explanation">${soal.pembahasan}</div>` : ""}`;
+            }
+        });
+
+        const finalScore = Math.round((correctCount / totalPG) * 100);
+        showFinalScore(finalScore);
+    }
+
+    function showFinalScore(score) {
+        document.getElementById("final-score").innerText = score;
+        
+        let msg = "";
+        if (score >= 80) {
+            msg = `Luar biasa! Skor Anda ${score}%. Seluruh komponen administrasi (Bahan Ajar, Media, LKPD, Penilaian, dan Evaluasi) berhasil disusun dengan akurasi tinggi dan siap digunakan untuk mengajar.`;
+        } else if (score >= 50) {
+            msg = `Bagus! Skor Anda ${score}%. Silakan tinjau kembali pembahasan soal yang salah di halaman kuis interaktif untuk mematangkan pemahaman siswa Anda.`;
+        } else {
+            msg = `Skor Anda ${score}%. Disarankan untuk meninjau kembali Bahan Ajar dan meregenerasi modul baru jika diperlukan untuk memperkuat pemahaman.`;
+        }
+        document.getElementById("score-message").innerText = msg;
+
+        // Transition to Level 6 (Hasil Akhir)
+        transitionToLevel(6);
+    }
+
+    // Fungsi Transisi Antar Level
+    function transitionToLevel(lvl) {
+        document.getElementById(`level-${currentLevel}`).classList.remove("active");
+        
+        const currentStepEl = document.getElementById(`step-${currentLevel}`);
+        if (currentStepEl) currentStepEl.classList.remove("active-step");
+
+        currentLevel = lvl;
+        
+        document.getElementById(`level-${currentLevel}`).classList.add("active");
+        
+        const newStepEl = document.getElementById(`step-${currentLevel}`);
+        if (newStepEl) newStepEl.classList.add("active-step");
+
+        updateNavigation();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Fungsi Navigasi Tingkat Lanjut
+    function prevLevel() {
+        if (currentLevel > 1) {
+            transitionToLevel(currentLevel - 1);
+        }
+    }
+
+    function nextLevel() {
+        if (currentLevel === 2) {
+            const checked = document.getElementById("check-media").checked;
+            if (!checked) {
+                showMessage("Harap centang konfirmasi bahwa Anda telah meninjau media pembelajaran!");
+                return;
+            }
+        } else if (currentLevel === 3) {
+            const checked = document.getElementById("check-lkpd").checked;
+            if (!checked) {
+                showMessage("Harap centang konfirmasi bahwa Anda telah memeriksa dan mengunduh LKPD!");
+                return;
+            }
+        } else if (currentLevel === 4) {
+            const checked = document.getElementById("check-penilaian").checked;
+            if (!checked) {
+                showMessage("Harap centang konfirmasi bahwa Anda telah memahami instrumen penilaian!");
+                return;
+            }
+        } else if (currentLevel === 5) {
+            downloadAllWord();
+            
+            // Hitung skor untuk yang dijawab saja, sisanya dianggap salah
+            let correctCount = 0;
+            let totalPG = generatedSoalPG.length;
+            
+            generatedSoalPG.forEach((soal, qIdx) => {
+                const userAnswer = selectedAnswers[qIdx] || "";
+                const correctAnswer = (soal.kunci_jawaban || "").toLowerCase().trim();
+                const feedbackDiv = document.getElementById(`feedback-${qIdx}`);
+                if (feedbackDiv) {
+                    if (userAnswer === correctAnswer) {
+                        correctCount++;
+                        feedbackDiv.className = "quiz-feedback correct";
+                        feedbackDiv.innerHTML = `✅ <strong>Benar!</strong> Kunci Jawaban: <strong>${correctAnswer.toUpperCase()}</strong>. ${soal.pembahasan ? `<div class="quiz-explanation">${soal.pembahasan}</div>` : ""}`;
+                    } else {
+                        feedbackDiv.className = "quiz-feedback incorrect";
+                        feedbackDiv.innerHTML = `❌ <strong>Salah!</strong> Jawaban Anda: <strong>${userAnswer.toUpperCase() || "Belum Dijawab"}</strong> | Kunci Jawaban: <strong>${correctAnswer.toUpperCase()}</strong>. ${soal.pembahasan ? `<div class="quiz-explanation">${soal.pembahasan}</div>` : ""}`;
+                    }
+                }
+            });
+            
+            const finalScore = totalPG > 0 ? Math.round((correctCount / totalPG) * 100) : 100;
+            showFinalScore(finalScore);
+            return;
+        }
+
+        if (currentLevel < 5) {
+            transitionToLevel(currentLevel + 1);
+        }
+    }
+
+    function goToEvaluasi() {
+        transitionToLevel(5);
+    }
+
+    // Fungsi Update Status Tombol Navigasi
+    function updateNavigation() {
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const navContainer = document.getElementById("nav-container");
+
+        if (currentLevel === 6) {
+            navContainer.style.display = "none";
+            return;
+        } else {
+            navContainer.style.display = "flex";
+        }
+
+        if (currentLevel === 1) {
+            prevBtn.disabled = true;
+            prevBtn.style.opacity = "0.5";
+            prevBtn.style.cursor = "not-allowed";
+        } else {
+            prevBtn.disabled = false;
+            prevBtn.style.opacity = "1";
+            prevBtn.style.cursor = "pointer";
+        }
+
+        if (currentLevel === 5) {
+            nextBtn.innerText = "📥 Unduh Semua Dokumen (MS Word) ➔";
+        } else {
+            nextBtn.innerText = "Lanjut ke Tahap Berikutnya ➔";
+        }
+    }
+
+    // Fungsi Unduh/Ekspor Dokumen ke MS Word (.doc)
+    function downloadWord(type) {
+        const htmlContent = wordDocuments[type];
+        if (!htmlContent) {
+            showMessage("Konten dokumen belum siap atau gagal dimuat.");
+            return;
+        }
+
+        const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' 
+             xmlns:w='urn:schemas-microsoft-com:office:word' 
+             xmlns='http://www.w3.org/TR/REC-html40'>
+             <head>
+                 <title>Edu-Quest Export - ${type.toUpperCase()}</title>
+                 <style>
+                     body {
+                         font-family: 'Times New Roman', Times, serif;
+                         font-size: 11pt;
+                         line-height: 115%;
+                         margin: 0;
+                         padding: 0;
+                     }
+                     p, li {
+                         margin-top: 0px;
+                         margin-bottom: 4px;
+                         line-height: 115%;
+                     }
+                     h1, h2, h3, h4 {
+                         font-family: Arial, Helvetica, sans-serif;
+                         color: #000000;
+                         margin-top: 10px;
+                         margin-bottom: 5px;
+                     }
+                     h1 {
+                         font-size: 16pt;
+                         text-align: center;
+                     }
+                     h2 {
+                         font-size: 13pt;
+                         border-bottom: 1px solid #000000;
+                         padding-bottom: 3px;
+                     }
+                     h3 {
+                         font-size: 11pt;
+                     }
+                     table {
+                         width: 100%;
+                         border-collapse: collapse;
+                         margin-top: 5px;
+                         margin-bottom: 10px;
+                     }
+                     th, td {
+                         border: 1px solid #000000;
+                         padding: 4px 6px;
+                         text-align: left;
+                         font-size: 10pt;
+                         line-height: 115%;
+                     }
+                     th {
+                         background-color: #F2F2F2;
+                         font-weight: bold;
+                     }
+                     ul, ol {
+                         margin-top: 2px;
+                         margin-bottom: 2px;
+                         padding-left: 15px;
+                     }
+                     iframe {
+                         display: none !important;
+                     }
+                 </style>
+             </head>
+             <body>`;
+        const footer = "</body></html>";
+        
+        let documentTitle = "";
+        if (type === 'materi') {
+            documentTitle = `<h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-bottom: 20px; font-weight: bold;">DOKUMEN 1: BAHAN AJAR</h1>`;
+        } else if (type === 'media') {
+            documentTitle = `<h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-bottom: 20px; font-weight: bold;">DOKUMEN 2: MEDIA PEMBELAJARAN</h1>`;
+        } else if (type === 'lkpd') {
+            documentTitle = `<h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-bottom: 20px; font-weight: bold;">DOKUMEN 3: LEMBAR KERJA PESERTA DIDIK (LKPD) & DIAGNOSTIK</h1>`;
+        } else if (type === 'penilaian') {
+            documentTitle = `<h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-bottom: 20px; font-weight: bold;">DOKUMEN 4: RUBRIK PENILAIAN</h1>`;
+        } else if (type === 'evaluasi') {
+            documentTitle = `
+                <h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-bottom: 10px; font-weight: bold;">DOKUMEN 5: LEMBAR UJIAN & EVALUASI</h1>
+                <h2 style="text-align: center; font-family: Arial, sans-serif; font-size: 13pt; margin-bottom: 15px; font-weight: bold; border-bottom: none;">Lembar Soal Evaluasi</h2>
+                <table border="0" cellpadding="2" cellspacing="0" style="width: 100%; margin-bottom: 20px; border-collapse: collapse; font-family: 'Times New Roman', serif; font-size: 11pt;">
+                    <tr><td style="width: 12%; border: none; padding: 2px 0;">Nama</td><td style="width: 88%; border: none; padding: 2px 0;">: ..............................................................</td></tr>
+                    <tr><td style="border: none; padding: 2px 0;">Kelas</td><td style="border: none; padding: 2px 0;">: ..............................................................</td></tr>
+                    <tr><td style="border: none; padding: 2px 0;">Tanggal</td><td style="border: none; padding: 2px 0;">: ..............................................................</td></tr>
+                </table>
+            `;
+        }
+
+        // Reset list numbering for MS Word compatibility
+        const htmlContentWithRestart = htmlContent.replace(/<ol\b([^>]*)>/gi, (match, p1) => {
+            if (/start=/i.test(p1)) {
+                return match;
+            }
+            return `<ol start="1"${p1}>`;
+        });
+        const completeHtml = header + documentTitle + htmlContentWithRestart + footer;
+
+        const blob = new Blob(['﻿' + completeHtml], {
+            type: 'application/msword'
+        });
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        
+        const subjectClean = (formData.mapel || "mapel").replace(/[^a-zA-Z0-9]/g, "_");
+        const babClean = (formData.bab || "bab").replace(/[^a-zA-Z0-9]/g, "_");
+        a.download = `EduQuest_${type.toUpperCase()}_Kelas${(formData.kelas || "4").replace(/\s+/g, "")}_${subjectClean}_${babClean}.doc`;
+        
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    // Fungsi Unduh Semua Dokumen Administrasi sebagai Satu File Terpadu
+    function downloadAllWord() {
+        if (!wordDocuments.materi || !wordDocuments.media || !wordDocuments.lkpd || !wordDocuments.penilaian || !wordDocuments.evaluasi) {
+            showMessage("Konten beberapa dokumen belum siap atau gagal dimuat.");
+            return;
+        }
+
+        const materiSection = `
+            <div class="word-section">
+                <h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-bottom: 20px; font-weight: bold;">DOKUMEN 1: BAHAN AJAR</h1>
+                ${wordDocuments.materi}
+            </div>
+        `;
+
+        const mediaSection = `
+            <br style="page-break-before: always; clear: both;" />
+            <div class="word-section">
+                <h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-top: 30px; margin-bottom: 20px; font-weight: bold;">DOKUMEN 2: MEDIA PEMBELAJARAN</h1>
+                ${wordDocuments.media}
+            </div>
+        `;
+
+        const lkpdSection = `
+            <br style="page-break-before: always; clear: both;" />
+            <div class="word-section">
+                <h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-top: 30px; margin-bottom: 20px; font-weight: bold;">DOKUMEN 3: LEMBAR KERJA PESERTA DIDIK (LKPD) & DIAGNOSTIK</h1>
+                ${wordDocuments.lkpd}
+            </div>
+        `;
+
+        const penilaianSection = `
+            <br style="page-break-before: always; clear: both;" />
+            <div class="word-section">
+                <h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-top: 30px; margin-bottom: 20px; font-weight: bold;">DOKUMEN 4: RUBRIK PENILAIAN</h1>
+                ${wordDocuments.penilaian}
+            </div>
+        `;
+
+        const evaluasiSection = `
+            <br style="page-break-before: always; clear: both;" />
+            <div class="word-section">
+                <h1 style="text-align: center; font-family: Arial, sans-serif; font-size: 18pt; margin-top: 30px; margin-bottom: 10px; font-weight: bold;">DOKUMEN 5: LEMBAR UJIAN & EVALUASI</h1>
+                <h2 style="text-align: center; font-family: Arial, sans-serif; font-size: 13pt; margin-bottom: 15px; font-weight: bold; border-bottom: none;">Lembar Soal Evaluasi</h2>
+                <table border="0" cellpadding="2" cellspacing="0" style="width: 100%; margin-bottom: 20px; border-collapse: collapse; font-family: 'Times New Roman', serif; font-size: 11pt;">
+                    <tr><td style="width: 12%; border: none; padding: 2px 0;">Nama</td><td style="width: 88%; border: none; padding: 2px 0;">: ..............................................................</td></tr>
+                    <tr><td style="border: none; padding: 2px 0;">Kelas</td><td style="border: none; padding: 2px 0;">: ..............................................................</td></tr>
+                    <tr><td style="border: none; padding: 2px 0;">Tanggal</td><td style="border: none; padding: 2px 0;">: ..............................................................</td></tr>
+                </table>
+                ${wordDocuments.evaluasi}
+            </div>
+        `;
+
+        const combinedContent = materiSection + mediaSection + lkpdSection + penilaianSection + evaluasiSection;
+
+        const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' 
+             xmlns:w='urn:schemas-microsoft-com:office:word' 
+             xmlns='http://www.w3.org/TR/REC-html40'>
+             <head>
+                 <title>Edu-Quest - Bundel Administrasi Lengkap</title>
+                 <style>
+                      body {
+                          font-family: 'Times New Roman', Times, serif;
+                          font-size: 11pt;
+                          line-height: 115%;
+                          margin: 0;
+                          padding: 0;
+                      }
+                      p, li {
+                          margin-top: 0px;
+                          margin-bottom: 4px;
+                          line-height: 115%;
+                      }
+                      h1, h2, h3, h4 {
+                          font-family: Arial, Helvetica, sans-serif;
+                          color: #000000;
+                          margin-top: 10px;
+                          margin-bottom: 5px;
+                      }
+                      h1 {
+                          font-size: 16pt;
+                          text-align: center;
+                      }
+                      h2 {
+                          font-size: 13pt;
+                          border-bottom: 1px solid #000000;
+                          padding-bottom: 3px;
+                      }
+                      h3 {
+                          font-size: 11pt;
+                      }
+                      table {
+                          width: 100%;
+                          border-collapse: collapse;
+                          margin-top: 5px;
+                          margin-bottom: 10px;
+                      }
+                      th, td {
+                          border: 1px solid #000000;
+                          padding: 4px 6px;
+                          text-align: left;
+                          font-size: 10pt;
+                          line-height: 115%;
+                      }
+                      th {
+                          background-color: #F2F2F2;
+                          font-weight: bold;
+                      }
+                      ul, ol {
+                          margin-top: 2px;
+                          margin-bottom: 2px;
+                          padding-left: 15px;
+                      }
+                      .word-section {
+                          margin-bottom: 20px;
+                      }
+                      iframe {
+                          display: none !important;
+                      }
+                  </style>
+             </head>
+             <body>`;
+        const footer = "</body></html>";
+        // Reset list numbering for MS Word compatibility
+        const combinedContentWithRestart = combinedContent.replace(/<ol\b([^>]*)>/gi, (match, p1) => {
+            if (/start=/i.test(p1)) {
+                return match;
+            }
+            return `<ol start="1"${p1}>`;
+        });
+        const completeHtml = header + combinedContentWithRestart + footer;
+
+        const blob = new Blob(['\﻿' + completeHtml], {
+            type: 'application/msword'
+        });
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        
+        const subjectClean = (formData.mapel || "mapel").replace(/[^a-zA-Z0-9]/g, "_");
+        const babClean = (formData.bab || "bab").replace(/[^a-zA-Z0-9]/g, "_");
+        a.download = `EduQuest_Bundel_Lengkap_Kelas${(formData.kelas || "4").replace(/\s+/g, "")}_${subjectClean}_${babClean}.doc`;
+        
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
